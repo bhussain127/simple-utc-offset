@@ -35,3 +35,10 @@ Accepts, case-insensitively and ignoring surrounding whitespace:
 Raises `ValueError` for anything else, including out-of-range hours (over 23) or minutes (over 59). Raises `TypeError` if the argument is not a string.
 
 The module also exports the compiled pattern as `UTC_OFFSET_RE` for callers who want to validate a string before parsing it.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
